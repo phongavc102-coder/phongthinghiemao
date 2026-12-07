@@ -1,0 +1,63 @@
+name: Tạo giọng đọc Google Chirp 3 HD
+
+on:
+  workflow_dispatch:
+    inputs:
+      voice:
+        description: 'Giọng đọc (giu-nguyen = giữ giọng đang dùng)'
+        required: false
+        default: 'giu-nguyen'
+        type: choice
+        options: ['giu-nguyen', 'vi-VN-Chirp3-HD-Aoede', 'vi-VN-Chirp3-HD-Kore', 'vi-VN-Chirp3-HD-Leda', 'vi-VN-Chirp3-HD-Despina', 'vi-VN-Chirp3-HD-Charon', 'vi-VN-Chirp3-HD-Puck']
+      prune:
+        description: 'Xoá file âm thanh không còn dùng'
+        required: false
+        default: true
+        type: boolean
+  push:
+    branches: [main]
+    paths: ['index.html']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: giong-doc
+  cancel-in-progress: true
+
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Cài trình duyệt không giao diện
+        run: |
+          npm i --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+
+      - name: Gom câu giọng đọc của 84 bài (chạy Xem mẫu từng bài)
+        env:
+          TTS_VOICE: ${{ github.event.inputs.voice }}
+        run: node tools/tts/collect.mjs --par 3 --timeout 300
+
+      - name: Tạo MP3 còn thiếu bằng Google Cloud Text-to-Speech
+        env:
+          GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+          TTS_MAX_CHARS: '300000'
+          PRUNE: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.prune == 'true' && '1' || '0' }}
+        run: node tools/tts/synth.mjs
+
+      - name: Lưu âm thanh vào repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add -A audio tools/tts/texts.json
+          if git diff --cached --quiet; then echo "Không có thay đổi."; exit 0; fi
+          git commit -m "Cập nhật giọng đọc Google Chirp 3 HD"
+          git push
