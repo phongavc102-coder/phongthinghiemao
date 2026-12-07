@@ -1,6 +1,6 @@
 {
- "count": 1076,
- "chars": 81645,
+ "count": 1077,
+ "chars": 81703,
  "items": [
   {
    "k": "005202decbc166bc",
@@ -351,6 +351,12 @@
    "id": "ironcomplex"
   },
   {
+   "k": "110c532864dd4b7f",
+   "text": "Ghi pH C = 7 phẩy 000 tại t=219 phẩy 5 s mô hình.",
+   "kind": "hint",
+   "id": "salthydrolysis"
+  },
+  {
    "k": "1120bc7a2b92e330",
    "text": "Bước 3. Hòa tan natri hiđroxit ở B. Đây là bước thứ nhất của con đường gián tiếp.",
    "kind": "step",
@@ -447,18 +453,6 @@
    "id": "dissolution"
   },
   {
-   "k": "153e8a1b5db229c6",
-   "text": "Ghi pH B = 8 phẩy 380 tại t=216 phẩy 0 s mô hình.",
-   "kind": "hint",
-   "id": "salthydrolysis"
-  },
-  {
-   "k": "155b0dc15ba8a57b",
-   "text": "Ghi pH C = 7 phẩy 000 tại t=226 phẩy 3 s mô hình.",
-   "kind": "hint",
-   "id": "salthydrolysis"
-  },
-  {
    "k": "15c112e6dd678260",
    "text": "Bước 5. Cuốn sợi có giới hạn. Trục cuốn thu màng đang hình thành, không tạo vật chất từ thao tác kéo.",
    "kind": "step",
@@ -505,12 +499,6 @@
    "text": "Đã nạp 50 mi li lít đồng hai sunfat 0 phẩy 10 mol trên lít.",
    "kind": "hint",
    "id": "copperplating"
-  },
-  {
-   "k": "174747176ad58cac",
-   "text": "Đã thêm 0 phẩy 04 mi li lít amoniac 10 phần trăm vào ống 1.",
-   "kind": "hint",
-   "id": "cucomplex"
   },
   {
    "k": "177705798ef34458",
@@ -943,12 +931,6 @@
    "text": "Đã cho 0 phẩy 10 gam Mẩu natri vào cốc natri.",
    "kind": "hint",
    "id": "alkalimetals"
-  },
-  {
-   "k": "27d186b39637b2bd",
-   "text": "Ghi pH A = 5 phẩy 642 tại t=203 phẩy 8 s mô hình.",
-   "kind": "hint",
-   "id": "salthydrolysis"
   },
   {
    "k": "27fc1139da9e567b",
@@ -1405,6 +1387,12 @@
    "text": "Bước 1. Cho đá vôi. 2 gam dạng khối vào A, 2 gam đập nhỏ vào B.",
    "kind": "step",
    "id": "surfacerate"
+  },
+  {
+   "k": "3a3577f8e20f6e3c",
+   "text": "Ghi pH A = 5 phẩy 625 tại t=198 phẩy 6 s mô hình.",
+   "kind": "hint",
+   "id": "salthydrolysis"
   },
   {
    "k": "3a485ee77eab3240",
@@ -2481,12 +2469,6 @@
    "id": "amylasestarch"
   },
   {
-   "k": "650025d8de81725c",
-   "text": "Ghi pH A = 5 phẩy 775 tại t=429 phẩy 1 s mô hình.",
-   "kind": "hint",
-   "id": "salthydrolysis"
-  },
-  {
    "k": "650d9c9e832461ab",
    "text": "Bước 4. So điện lượng và sản phẩm. Mạch đã mở để giữ mốc: thể tích khí clo =thể tích khí hiđro, số mol natri hiđroxit =Q/F.",
    "kind": "step",
@@ -2925,6 +2907,12 @@
    "id": "ironsulfur"
   },
   {
+   "k": "748f6030e2e6c3ca",
+   "text": "Ghi pH A = 5 phẩy 794 tại t=411 phẩy 5 s mô hình.",
+   "kind": "hint",
+   "id": "salthydrolysis"
+  },
+  {
    "k": "755c7921121e1470",
    "text": "Đang rót 25 phẩy 0 mi li lít đồng hai sunfat, lọ B.",
    "kind": "hint",
@@ -3033,6 +3021,12 @@
    "id": "flametests"
   },
   {
+   "k": "79ffe6e4e511ad14",
+   "text": "Ghi pH B = 8 phẩy 380 tại t=210 phẩy 5 s mô hình.",
+   "kind": "hint",
+   "id": "salthydrolysis"
+  },
+  {
    "k": "7a77d8af0baada6f",
    "text": "Bước 5. Quan sát phổ liên tục. Dải liên tục được vẽ minh họa, không phải fit phổ vật đen.",
    "kind": "step",
@@ -3042,7 +3036,7 @@
    "k": "7a8bd372c83b2540",
    "text": "Hoàn tất sáu bước xem mẫu",
    "kind": "hint",
-   "id": "atomicspectra"
+   "id": "hydratecycle"
   },
   {
    "k": "7afeb1885c8d3c1f",
@@ -3097,6 +3091,12 @@
    "text": "Đã chuyển mẫu vào vết 2; chờ nguội trước iodine.",
    "kind": "hint",
    "id": "amylasestarch"
+  },
+  {
+   "k": "7cc23652c0cc515f",
+   "text": "Đã thêm 0 phẩy 03 mi li lít amoniac 10 phần trăm vào ống 1.",
+   "kind": "hint",
+   "id": "cucomplex"
   },
   {
    "k": "7ce821cd15dda454",
@@ -3375,12 +3375,6 @@
    "id": "oxygenprep"
   },
   {
-   "k": "8987133f8bd79f59",
-   "text": "Đã đẩy 3 phẩy 09 mi li lít khí đã thu qua bromine; piston trở về. Khí mới tiếp tục đi thẳng qua bình thử.",
-   "kind": "hint",
-   "id": "ethyneprep"
-  },
-  {
    "k": "89a3e2e4cbd7ec3b",
    "text": "Theo dõi lượng magie và khí oxi còn lại.",
    "kind": "hint",
@@ -3637,12 +3631,6 @@
    "text": "Bước 2. Phản ứng trực tiếp ở A. natri hiđroxit rắn vào axit clohiđric; đo nhiệt lượng và giữ đỉnh nhiệt.",
    "kind": "step",
    "id": "hesslaw"
-  },
-  {
-   "k": "92c749901ab570b2",
-   "text": "Ghi pH C = 7 phẩy 000 tại t=449 phẩy 1 s mô hình.",
-   "kind": "hint",
-   "id": "salthydrolysis"
   },
   {
    "k": "92d5f3ba329d07fc",
@@ -4917,12 +4905,6 @@
    "id": "halogenmatrix"
   },
   {
-   "k": "c03a12c38c6c27ad",
-   "text": "Ghi pH B = 8 phẩy 219 tại t=439 phẩy 0 s mô hình.",
-   "kind": "hint",
-   "id": "salthydrolysis"
-  },
-  {
    "k": "c06b85e43758bb29",
    "text": "Bước 5. Thử không khí đối chứng. Chuẩn bị que tàn đỏ; không khí không làm que bùng cháy trong minh họa.",
    "kind": "step",
@@ -5223,6 +5205,12 @@
    "id": "hesslaw"
   },
   {
+   "k": "cca15201827a5872",
+   "text": "Ghi pH B = 8 phẩy 211 tại t=420 phẩy 6 s mô hình.",
+   "kind": "hint",
+   "id": "salthydrolysis"
+  },
+  {
    "k": "ccac791badc0ef81",
    "text": "Bước 3. Thêm amoniac đặc. Đến khi kết tủa tan hết, dung dịch xanh lam đậm.",
    "kind": "step",
@@ -5311,6 +5299,12 @@
    "text": "Chờ cả hai mẫu nguội dưới 35 độ C mô hình.",
    "kind": "hint",
    "id": "halohydrolysis"
+  },
+  {
+   "k": "d05265c3a8f9e59b",
+   "text": "Đã đẩy 3 phẩy 02 mi li lít khí đã thu qua bromine; piston trở về. Khí mới tiếp tục đi thẳng qua bình thử.",
+   "kind": "hint",
+   "id": "ethyneprep"
   },
   {
    "k": "d06bc9f82c4522e6",
@@ -5467,6 +5461,12 @@
    "text": "Bước 4. Tắt bể và chờ nguội. Không nạp acid hay bạc khi còn bật bể hoặc mẫu quá nóng.",
    "kind": "step",
    "id": "halohydrolysis"
+  },
+  {
+   "k": "d5adb1b7d2cd93a6",
+   "text": "Đã thêm 0 phẩy 02 mi li lít amoniac 5 phần trăm vào ống A.",
+   "kind": "hint",
+   "id": "tollens"
   },
   {
    "k": "d5c01c3bda501534",
@@ -5731,6 +5731,12 @@
    "text": "Bước 1. Cho nước ép cà rốt vào phễu chiết. Khoảng 20 mi li lít nước ép cà rốt màu cam; khóa phễu đang đóng.",
    "kind": "step",
    "id": "solventextraction"
+  },
+  {
+   "k": "e0394715c06393b1",
+   "text": "Ghi pH C = 7 phẩy 000 tại t=429 phẩy 6 s mô hình.",
+   "kind": "hint",
+   "id": "salthydrolysis"
   },
   {
    "k": "e0a1baf30350842a",
