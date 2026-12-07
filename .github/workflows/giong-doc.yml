@@ -3,14 +3,18 @@ name: Tạo giọng đọc Google Chirp 3 HD
 on:
   workflow_dispatch:
     inputs:
-      voice:
-        description: 'Giọng đọc (giu-nguyen = giữ giọng đang dùng)'
+      voices:
+        description: 'Các giọng cần tạo, phân cách dấu phẩy (giọng đầu là mặc định trên web)'
         required: false
-        default: 'giu-nguyen'
-        type: choice
-        options: ['giu-nguyen', 'vi-VN-Chirp3-HD-Aoede', 'vi-VN-Chirp3-HD-Kore', 'vi-VN-Chirp3-HD-Leda', 'vi-VN-Chirp3-HD-Despina', 'vi-VN-Chirp3-HD-Charon', 'vi-VN-Chirp3-HD-Puck']
+        default: 'Aoede,Kore,Leda,Despina'
+        type: string
+      rate:
+        description: 'Tốc độ đọc (để trống = mặc định; ví dụ 1.05)'
+        required: false
+        default: ''
+        type: string
       prune:
-        description: 'Xoá file âm thanh không còn dùng'
+        description: 'Xoá file và giọng không còn dùng'
         required: false
         default: true
         type: boolean
@@ -42,14 +46,14 @@ jobs:
           npx playwright install --with-deps chromium
 
       - name: Gom câu giọng đọc của 84 bài (chạy Xem mẫu từng bài)
-        env:
-          TTS_VOICE: ${{ github.event.inputs.voice }}
         run: node tools/tts/collect.mjs --par 3 --timeout 300
 
       - name: Tạo MP3 còn thiếu bằng Google Cloud Text-to-Speech
         env:
           GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
-          TTS_MAX_CHARS: '300000'
+          TTS_VOICES: ${{ github.event.inputs.voices || vars.TTS_VOICES || 'Aoede,Kore,Leda,Despina' }}
+          TTS_RATE: ${{ github.event.inputs.rate }}
+          TTS_MAX_CHARS: '400000'
           PRUNE: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.prune == 'true' && '1' || '0' }}
         run: node tools/tts/synth.mjs
 
