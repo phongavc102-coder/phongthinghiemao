@@ -1278,7 +1278,7 @@
    "k": "2eb749e1c2462652",
    "text": "Hoàn tất các bước xem mẫu.",
    "kind": "hint",
-   "id": "surfacerate"
+   "id": "temprate"
   },
   {
    "k": "2f1b8e0b0046525c",
@@ -3420,13 +3420,13 @@
    "k": "7a8bd372c83b2540",
    "text": "Hoàn tất sáu bước xem mẫu",
    "kind": "hint",
-   "id": "atomicspectra"
+   "id": "hydratecycle"
   },
   {
    "k": "7afeb1885c8d3c1f",
    "text": "Đã ghi mốc; dùng Ghi kết quả để lưu cả lượt vào Sổ thực hành.",
    "kind": "hint",
-   "id": "surfacerate"
+   "id": "temprate"
   },
   {
    "k": "7b36d4e4cc9c3834",
