@@ -6,7 +6,7 @@ on:
       voices:
         description: 'Các giọng cần tạo, phân cách dấu phẩy (giọng đầu là mặc định trên web)'
         required: false
-        default: 'Aoede,Kore,Leda,Despina'
+        default: 'Aoede'
         type: string
       rate:
         description: 'Tốc độ đọc (để trống = mặc định; ví dụ 1.05)'
@@ -51,10 +51,10 @@ jobs:
       - name: Tạo MP3 còn thiếu bằng Google Cloud Text-to-Speech
         env:
           GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
-          TTS_VOICES: ${{ github.event.inputs.voices || vars.TTS_VOICES || 'Aoede,Kore,Leda,Despina' }}
+          TTS_VOICES: ${{ github.event.inputs.voices || vars.TTS_VOICES || 'Aoede' }}
           TTS_RATE: ${{ github.event.inputs.rate }}
-          TTS_MAX_CHARS: '400000'
-          PRUNE: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.prune == 'true' && '1' || '0' }}
+          TTS_MAX_CHARS: '250000'
+          PRUNE: ${{ (github.event_name == 'push' || github.event.inputs.prune == 'true') && '1' || '0' }}
         run: node tools/tts/synth.mjs
 
       - name: Lưu âm thanh vào repo
