@@ -10,7 +10,7 @@ import fs from 'node:fs';import path from 'node:path';
 const ROOT=process.cwd(),AUDIO=path.join(ROOT,'audio'),T=JSON.parse(fs.readFileSync(path.join(ROOT,'tools/tts/texts.json'),'utf8'));
 const KEY=process.env.GOOGLE_TTS_KEY,MAX=+(process.env.TTS_MAX_CHARS||400000),DRY=process.env.DRY_RUN==='1',RATE=process.env.TTS_RATE?+process.env.TTS_RATE:null;
 const FEMALE=new Set(['Achernar','Aoede','Autonoe','Callirrhoe','Despina','Erinome','Gacrux','Kore','Laomedeia','Leda','Pulcherrima','Sulafat','Vindemiatrix','Zephyr']);
-const names=(process.env.TTS_VOICES||'Aoede,Kore,Leda,Despina').split(',').map(x=>x.trim()).filter(Boolean).map(x=>x.replace(/^vi-VN-Chirp3-HD-/,''));
+const names=(process.env.TTS_VOICES||'Aoede').split(',').map(x=>x.trim()).filter(Boolean).map(x=>x.replace(/^vi-VN-Chirp3-HD-/,''));
 const VOICES=[...new Set(names)].map(n=>({short:n,name:'vi-VN-Chirp3-HD-'+n,dir:n.toLowerCase(),label:(FEMALE.has(n)?'Giọng nữ ':'Giọng nam ')+n}));
 if(!VOICES.length){console.error('TTS_VOICES trống.');process.exit(1);}
 const jobs=[];for(const v of VOICES){const dir=path.join(AUDIO,v.dir);fs.mkdirSync(dir,{recursive:true});const have=new Set(fs.readdirSync(dir).filter(f=>f.endsWith('.mp3')).map(f=>f.slice(0,-4)));

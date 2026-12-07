@@ -1,6 +1,6 @@
 # Giọng đọc Google Chirp 3 HD cho HÓA LAB
 
-HÓA LAB phát giọng Google từ các file MP3 tạo sẵn trong thư mục `audio/`. Trình duyệt của học sinh không gọi Google, không cần key. Câu nào chưa có file (ví dụ số đo khác với lượt xem mẫu), máy mất mạng hoặc mở file trực tiếp trên máy thì tự đọc bằng giọng của trình duyệt (Edge HoaiMy). Cạnh nút **Đọc** có ô chọn giọng: các giọng Google đã tạo (mặc định 4 giọng nữ Aoede, Kore, Leda, Despina) và **Giọng máy (Edge)**. Ô này chỉ hiện khi đã có file âm thanh; lựa chọn được nhớ trên từng máy.
+HÓA LAB phát giọng Google từ các file MP3 tạo sẵn trong thư mục `audio/`. Trình duyệt của học sinh không gọi Google, không cần key. Câu nào chưa có file (ví dụ số đo khác với lượt xem mẫu), máy mất mạng hoặc mở file trực tiếp trên máy thì tự đọc bằng giọng của trình duyệt (Edge HoaiMy). Cạnh nút **Đọc** có ô chọn giọng: các giọng Google đã tạo (từ bản 0.42 mặc định chỉ tạo 1 giọng nữ Aoede để tiết kiệm; muốn thêm giọng thì nhập ở ô *Các giọng cần tạo*) và **Giọng máy (Edge)**. Ô này chỉ hiện khi đã có file âm thanh; lựa chọn được nhớ trên từng máy.
 
 ## Cài đặt một lần
 
@@ -18,16 +18,16 @@ HÓA LAB phát giọng Google từ các file MP3 tạo sẵn trong thư mục `a
 ## Tạo giọng đọc
 
 - Vào tab **Actions** → **Tạo giọng đọc Google Chirp 3 HD** → **Run workflow**:
-  - *Các giọng cần tạo*: mặc định `Aoede,Kore,Leda,Despina` (giọng đầu là giọng mặc định trên web). Có thể đổi, ví dụ `Aoede,Kore,Achernar,Callirrhoe,Erinome`.
+  - *Các giọng cần tạo*: mặc định `Aoede` (giọng đầu là giọng mặc định trên web). Có thể đổi, ví dụ `Aoede,Kore,Achernar,Callirrhoe,Erinome`.
   - *Tốc độ đọc*: để trống hoặc `1.05` (nhanh hơn 5%).
   - *Xoá file và giọng không còn dùng*: nên để tích.
 - Workflow chạy khoảng 15–30 phút: mở từng bài, chạy **Xem mẫu** để gom câu đọc, gọi Google tạo MP3 cho câu còn thiếu của từng giọng, lưu vào `audio/<giọng>/`.
 - Kết quả (số câu mỗi giọng, số kí tự đã dùng, lỗi nếu có) xem ở trang tóm tắt của lần chạy.
 - Đợi GitHub Pages cập nhật (1–2 phút), mở HÓA LAB, bấm Ctrl+F5.
 
-Mỗi giọng khoảng **1 076 câu ≈ 82 000 kí tự**; 4 giọng ≈ 330 000 kí tự, nằm trong mức miễn phí 1 triệu kí tự/tháng của Chirp 3 HD. Các lần sau chỉ tạo câu mới hoặc câu đã sửa. Mỗi lần thay `index.html`, workflow tự chạy lại với danh sách giọng mặc định (đổi mặc định bằng biến `TTS_VOICES` trong Settings → Secrets and variables → Actions → Variables).
+Từ bản 0.42, mỗi giọng gồm lời Giới thiệu bài, lời từng bước Xem mẫu, kết luận và gợi ý (không chứa số đo) của 84 bài, khoảng **150 000–170 000 kí tự**; 1 giọng dùng khoảng 1/6 mức miễn phí 1 triệu kí tự/tháng của Chirp 3 HD. Các lần sau chỉ tạo câu mới hoặc câu đã sửa. Mỗi lần thay `index.html`, workflow tự chạy lại với danh sách giọng mặc định (đổi mặc định bằng biến `TTS_VOICES` trong Settings → Secrets and variables → Actions → Variables).
 
-Giới hạn mỗi lần chạy là 400 000 kí tự (khoảng 4 giọng). Muốn thêm nhiều giọng mới cùng lúc thì chạy làm 2 lần, mỗi lần vài giọng, hoặc sửa `TTS_MAX_CHARS` trong `giong-doc.yml`. Tạo hơn khoảng 12 giọng trong một tháng sẽ vượt mức miễn phí.
+Giới hạn mỗi lần chạy là 250 000 kí tự (đủ 1 giọng). Mỗi lần đổi index.html, workflow tự xoá các file MP3 và thư mục giọng không còn dùng (các giọng Kore, Leda, Despina của bản 0.40–0.41 sẽ bị xoá). Muốn thêm nhiều giọng mới cùng lúc thì chạy làm 2 lần, mỗi lần vài giọng, hoặc sửa `TTS_MAX_CHARS` trong `giong-doc.yml`. Tạo hơn khoảng 12 giọng trong một tháng sẽ vượt mức miễn phí.
 
 ## Khi có lỗi
 

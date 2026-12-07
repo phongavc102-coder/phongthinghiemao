@@ -10,7 +10,7 @@ const srv=http.createServer((q,r)=>{let f=decodeURIComponent(q.url.split('?')[0]
 await new Promise(ok=>srv.listen(0,'127.0.0.1',ok));const URL0=`http://127.0.0.1:${srv.address().port}/index.html`;
 const browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{});
 const HOOK=`(()=>{window.__said=[];const t=setInterval(()=>{if(typeof LabVoice!=='undefined'&&LabVoice.say&&!LabVoice.__hooked){LabVoice.__hooked=1;const o=LabVoice.say;LabVoice.on=true;
- LabVoice.say=function(text,kind){try{window.__said.push({text:String(text),kind:String(kind)});}catch(e){}return o.apply(this,arguments);};clearInterval(t);}},20);})();`;
+ LabVoice.say=function(text,kind){try{window.__said.push({text:String(text),kind:String(kind)});}catch(e){}return o.apply(this,arguments);};LabVoice.pump=function(){this.queue=[];};clearInterval(t);}},20);})();`;
 async function newPage(){const pg=await browser.newPage({viewport:{width:1400,height:1000}});await pg.addInitScript(HOOK);
  await pg.addInitScript(()=>{try{localStorage.setItem('hoalab-view-mode','2d');localStorage.setItem('hoalab-voice','on');}catch(e){}});
  await pg.goto(URL0);await pg.waitForFunction(()=>typeof selectLesson==='function'&&typeof LabVoice!=='undefined'&&LabVoice.__hooked,null,{timeout:60000});return pg;}
@@ -33,7 +33,10 @@ const queue=[...ids];const pages=[pg0];for(let i=1;i<PAR;i++)pages.push(await ne
 await Promise.all(pages.map(async pg=>{while(queue.length){const id=queue.shift();try{await runLesson(pg,id);}catch(e){fails.push(id+': '+e.message.split('\n')[0]);}}}));
 /* Lấy mọi câu xuất hiện khi chạy xem mẫu (bước, gợi ý, trạng thái). Câu có số đo khác với lượt mẫu (học sinh tự thao tác) sẽ đọc bằng giọng máy. */
 const EXTRA=['Xin chào, đây là giọng đọc hướng dẫn thí nghiệm.'].map(text=>({text,kind:'step',id:'_chung'}));
-const keep=[...EXTRA,...said.filter(x=>x.text&&x.text.length<=600)];
+/* v0.42: lời Giới thiệu bài (đọc theo từng mục) + lời kết luận cuối lượt mẫu của mọi bài */
+const intro=await pg0.evaluate(ids=>typeof LabIntro==='undefined'?[]:ids.flatMap(id=>[...LabIntro.texts(id).map(text=>({text,kind:'intro',id})),{text:LabIntro.conclusion(id),kind:'step',id}]),ids);
+/* chỉ giữ câu thực sự được đọc: bước, kết luận, giới thiệu; gợi ý không chứa số đo (học sinh tự làm). Bỏ câu trạng thái. */
+const keep=[...EXTRA,...intro,...said.filter(x=>x.text&&x.text.length<=600&&x.kind!=='tag'&&!(x.kind==='hint'&&/\d/.test(x.text)))];
 const out=await pg0.evaluate(list=>{const m=new Map();for(const x of list){const text=LabVoice.cloudText(x.text);if(!text)continue;const k=LabVoice.cloudKey(x.text);if(!m.has(k))m.set(k,{k,text,kind:x.kind,id:x.id});}return [...m.values()];},keep);
 out.sort((a,b)=>a.k.localeCompare(b.k));
 fs.writeFileSync(path.join(ROOT,'tools/tts/texts.json'),JSON.stringify({count:out.length,chars:out.reduce((s,x)=>s+x.text.length,0),items:out},null,1));
