@@ -1,7 +1,7 @@
 {
  "voice": "vi-VN-Chirp3-HD-Aoede",
- "count": 1075,
- "chars": 81597,
+ "count": 1077,
+ "chars": 81691,
  "items": [
   {
    "k": "0041bb752569ce60",
@@ -322,6 +322,12 @@
    "id": "fehling"
   },
   {
+   "k": "0d251bcbc16bf31f",
+   "text": "Ghi pH A = 5 phẩy 625 tại t=199 phẩy 0 s mô hình.",
+   "kind": "hint",
+   "id": "salthydrolysis"
+  },
+  {
    "k": "0d6f8b94c38a14d2",
    "text": "Bước 1. Chuẩn bị ống A, B. 5 mi li lít hồ tinh bột; A thêm 1 mi li lít axit clohiđric 1 mol trên lít, B thêm 1 mi li lít nước.",
    "kind": "step",
@@ -592,6 +598,12 @@
    "id": "hardwater"
   },
   {
+   "k": "1905c4be1298f2be",
+   "text": "Ghi pH B = 8 phẩy 380 tại t=211 phẩy 0 s mô hình.",
+   "kind": "hint",
+   "id": "salthydrolysis"
+  },
+  {
    "k": "192e9f40d6a9a25f",
    "text": "Bước 1. Nạp mẫu có cát và nước. Hai nguồn đi vào cốc đầu, mỗi nguồn có lượng hữu hạn.",
    "kind": "step",
@@ -734,6 +746,12 @@
    "text": "Đã nạp mẫu B propan-2-ol.",
    "kind": "hint",
    "id": "alcoholcuo"
+  },
+  {
+   "k": "1e74f9df4ddc6d64",
+   "text": "Ghi pH A = 5 phẩy 794 tại t=411 phẩy 8 s mô hình.",
+   "kind": "hint",
+   "id": "salthydrolysis"
   },
   {
    "k": "1ea3dad8be1a258f",
@@ -1360,6 +1378,12 @@
    "id": "amylasestarch"
   },
   {
+   "k": "38336e43c2b59f6a",
+   "text": "Đọc 447 phẩy 15 nm; E≈2 phẩy 773 eV.",
+   "kind": "hint",
+   "id": "atomicspectra"
+  },
+  {
    "k": "388cc0cbb69095de",
    "text": "Bật đun / nước nóng cho ống A.",
    "kind": "hint",
@@ -1616,6 +1640,12 @@
    "text": "Đã nạp canxi cacbua quy đổi.",
    "kind": "hint",
    "id": "ethyneprep"
+  },
+  {
+   "k": "405706b2ab8d87fb",
+   "text": "Ghi pH C = 7 phẩy 000 tại t=429 phẩy 8 s mô hình.",
+   "kind": "hint",
+   "id": "salthydrolysis"
   },
   {
    "k": "4099430c21905256",
@@ -2218,12 +2248,6 @@
    "id": "chloralkali"
   },
   {
-   "k": "587424f247f59188",
-   "text": "Ghi pH C = 7 phẩy 000 tại t=226 phẩy 2 s mô hình.",
-   "kind": "hint",
-   "id": "salthydrolysis"
-  },
-  {
    "k": "5874c820c0b21ff7",
    "text": "Chờ tiến gần cân bằng giả định.",
    "kind": "hint",
@@ -2372,12 +2396,6 @@
    "text": "Đã cho 0 phẩy 10 gam Mẩu natri vào cốc natri.",
    "kind": "hint",
    "id": "alkalimetals"
-  },
-  {
-   "k": "5e8d26fbedb45c92",
-   "text": "Ghi pH A = 5 phẩy 643 tại t=200 phẩy 5 s mô hình.",
-   "kind": "hint",
-   "id": "salthydrolysis"
   },
   {
    "k": "5ea7f0b01e45b8b2",
@@ -2690,6 +2708,12 @@
    "text": "Đã chuyển acetic acid.",
    "kind": "hint",
    "id": "estersynthesis"
+  },
+  {
+   "k": "6e32d31ce2e69c21",
+   "text": "Đã thêm 0 phẩy 02 mi li lít amoniac 5 phần trăm vào ống B.",
+   "kind": "hint",
+   "id": "tollens"
   },
   {
    "k": "6e90af625027eebe",
@@ -3460,12 +3484,6 @@
    "id": "ironhydroxideair"
   },
   {
-   "k": "8dc45702fad2e135",
-   "text": "Đã đẩy 3 phẩy 05 mi li lít khí đã thu qua bromine; piston trở về. Khí mới tiếp tục đi thẳng qua bình thử.",
-   "kind": "hint",
-   "id": "ethyneprep"
-  },
-  {
    "k": "8dc7edd95d6c1bf3",
    "text": "Bước 1/6: Nạp đồng hai oxit đen vào thuyền. Lượng đồng hai oxit và nguồn khí hiđro được giữ hữu hạn; thuyền đang ở vị trí cân.",
    "kind": "hint",
@@ -3548,12 +3566,6 @@
    "text": "Mức nóng của khối gia nhiệt tăng dần; không phải nhiệt độ đo được.",
    "kind": "hint",
    "id": "copperreduction"
-  },
-  {
-   "k": "914ac5e040ed7129",
-   "text": "Ghi pH B = 8 phẩy 380 tại t=214 phẩy 9 s mô hình.",
-   "kind": "hint",
-   "id": "salthydrolysis"
   },
   {
    "k": "918e67e6269c8889",
@@ -4216,12 +4228,6 @@
    "id": "molecularshape"
   },
   {
-   "k": "aec08aef9ecdc927",
-   "text": "Ghi pH B = 8 phẩy 230 tại t=437 phẩy 2 s mô hình.",
-   "kind": "hint",
-   "id": "salthydrolysis"
-  },
-  {
    "k": "aecf99012190c9bd",
    "text": "Chờ thu gần hết lượng polymer theo monomer giới hạn.",
    "kind": "hint",
@@ -4405,7 +4411,7 @@
    "k": "b6cf0d19172f848d",
    "text": "Hoàn tất sáu bước xem mẫu",
    "kind": "hint",
-   "id": "atomicspectra"
+   "id": "hydratecycle"
   },
   {
    "k": "b70a6805eac90203",
@@ -4690,12 +4696,6 @@
    "id": "acidproperties"
   },
   {
-   "k": "bf0e066d285ab56d",
-   "text": "Đọc 410 phẩy 17 nm; E≈3 phẩy 023 eV.",
-   "kind": "hint",
-   "id": "atomicspectra"
-  },
-  {
    "k": "bf440e0998ccb9af",
    "text": "Chờ số đọc của axit clohiđric ổn định.",
    "kind": "hint",
@@ -4960,12 +4960,6 @@
    "id": "cucomplex"
   },
   {
-   "k": "cb613c9b726ad031",
-   "text": "Ghi pH A = 5 phẩy 786 tại t=424 phẩy 8 s mô hình.",
-   "kind": "hint",
-   "id": "salthydrolysis"
-  },
-  {
    "k": "cbc62d99f573c6d8",
    "text": "Bước 1. Chia mẫu tinh thể. Hai mẫu chứa cùng lượng đồng hai sunfat, 5 nước, B làm đối chứng.",
    "kind": "step",
@@ -4994,6 +4988,12 @@
    "text": "Bước 6/6: Ghi kết quả và đổi một biến. Lượt sau giữ liều, đổi ion canxi; rồi giữ ion canxi, đổi liều. So sánh tại cùng thời điểm sau lắc.",
    "kind": "hint",
    "id": "hardwater"
+  },
+  {
+   "k": "cc9f904379ad33f3",
+   "text": "Đã đẩy 3 phẩy 02 mi li lít khí đã thu qua bromine; piston trở về. Khí mới tiếp tục đi thẳng qua bình thử.",
+   "kind": "hint",
+   "id": "ethyneprep"
   },
   {
    "k": "ccb673271fa0557e",
@@ -5146,12 +5146,6 @@
    "id": "estersynthesis"
   },
   {
-   "k": "d3eb9ee81ea5a54f",
-   "text": "Ghi pH C = 7 phẩy 000 tại t=447 phẩy 5 s mô hình.",
-   "kind": "hint",
-   "id": "salthydrolysis"
-  },
-  {
    "k": "d40e05aec0126518",
    "text": "Bước 4. Thêm từng giọt đến lượng dư nhỏ. Mỗi giọt mô hình 0 phẩy 050 mi li lít; màu tím giọt bị mất cho tới khi ion sắt hai gần hết.",
    "kind": "step",
@@ -5192,6 +5186,12 @@
    "text": "Chờ số đọc của Nước cất ổn định.",
    "kind": "hint",
    "id": "conductivity"
+  },
+  {
+   "k": "d626b5ffb647661b",
+   "text": "Đọc 667 phẩy 82 nm; E≈1 phẩy 857 eV.",
+   "kind": "hint",
+   "id": "atomicspectra"
   },
   {
    "k": "d6e4fa65cc36ac42",
@@ -5764,10 +5764,22 @@
    "id": "waterelectrolysis"
   },
   {
+   "k": "e83c5622cec6af3b",
+   "text": "Ghi pH B = 8 phẩy 211 tại t=420 phẩy 8 s mô hình.",
+   "kind": "hint",
+   "id": "salthydrolysis"
+  },
+  {
    "k": "e84ca300996c8f34",
    "text": "Đang rót từ lọ nguồn vào mẫu 1.",
    "kind": "hint",
    "id": "ironcomplex"
+  },
+  {
+   "k": "e887c409be755f16",
+   "text": "Ghi pH C = 7 phẩy 000 tại t=220 phẩy 0 s mô hình.",
+   "kind": "hint",
+   "id": "salthydrolysis"
   },
   {
    "k": "e888c559214ed466",
@@ -6079,7 +6091,7 @@
    "k": "f26b3a99fd5c738a",
    "text": "Quan sát…",
    "kind": "hint",
-   "id": "alkalimetals"
+   "id": "cellulosenitrate"
   },
   {
    "k": "f27ba1cab05b982c",
