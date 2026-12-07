@@ -1,11 +1,9 @@
 // Gom mọi câu giọng đọc của HÓA LAB bằng cách chạy "Xem mẫu" từng bài trong trình duyệt không giao diện.
 // Kết quả: tools/tts/texts.json = [{k, text}] (k = mã file, text = câu đã chuyển sang cách đọc tiếng Việt).
-// Chạy: node tools/tts/collect.mjs [--voice vi-VN-Chirp3-HD-Aoede] [--only id1,id2] [--par 4]
+// Chạy: node tools/tts/collect.mjs [--only id1,id2] [--par 4]   (câu không phụ thuộc giọng; giọng chọn ở synth.mjs)
 import http from 'node:http';import fs from 'node:fs';import path from 'node:path';import {chromium} from 'playwright';
 const ROOT=process.cwd(),arg=k=>{const i=process.argv.indexOf(k);return i>0?process.argv[i+1]:null;};
-const prevVoice=(()=>{try{return JSON.parse(fs.readFileSync(path.join(ROOT,'audio/index.json'),'utf8')).voice;}catch(e){return null;}})();
-const envVoice=/^[a-z]{2}-[A-Z]{2}-/.test(process.env.TTS_VOICE||'')?process.env.TTS_VOICE:null;
-const VOICE=arg('--voice')||envVoice||prevVoice||'vi-VN-Chirp3-HD-Aoede',PAR=+(arg('--par')||4),ONLY=arg('--only'),TIMEOUT=+(arg('--timeout')||420);
+const PAR=+(arg('--par')||4),ONLY=arg('--only'),TIMEOUT=+(arg('--timeout')||420);
 const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'application/json','.mp3':'audio/mpeg','.png':'image/png','.svg':'image/svg+xml','.css':'text/css'};
 const srv=http.createServer((q,r)=>{let f=decodeURIComponent(q.url.split('?')[0]);if(f.endsWith('/'))f+='index.html';const p=path.join(ROOT,f);
  if(!p.startsWith(ROOT)||!fs.existsSync(p)||fs.statSync(p).isDirectory()){r.writeHead(404);r.end();return;}r.writeHead(200,{'content-type':MIME[path.extname(p)]||'application/octet-stream'});fs.createReadStream(p).pipe(r);});
@@ -34,9 +32,10 @@ async function runLesson(pg,id){await pg.evaluate(()=>{window.__said=[];});
 const queue=[...ids];const pages=[pg0];for(let i=1;i<PAR;i++)pages.push(await newPage());
 await Promise.all(pages.map(async pg=>{while(queue.length){const id=queue.shift();try{await runLesson(pg,id);}catch(e){fails.push(id+': '+e.message.split('\n')[0]);}}}));
 /* Lấy mọi câu xuất hiện khi chạy xem mẫu (bước, gợi ý, trạng thái). Câu có số đo khác với lượt mẫu (học sinh tự thao tác) sẽ đọc bằng giọng máy. */
-const keep=said.filter(x=>x.text&&x.text.length<=600);
-const out=await pg0.evaluate(([list,voice])=>{const m=new Map();for(const x of list){const text=LabVoice.cloudText(x.text);if(!text)continue;const k=LabVoice.cloudKey(x.text,voice);if(!m.has(k))m.set(k,{k,text,kind:x.kind,id:x.id});}return [...m.values()];},[keep,VOICE]);
+const EXTRA=['Xin chào, đây là giọng đọc hướng dẫn thí nghiệm.'].map(text=>({text,kind:'step',id:'_chung'}));
+const keep=[...EXTRA,...said.filter(x=>x.text&&x.text.length<=600)];
+const out=await pg0.evaluate(list=>{const m=new Map();for(const x of list){const text=LabVoice.cloudText(x.text);if(!text)continue;const k=LabVoice.cloudKey(x.text);if(!m.has(k))m.set(k,{k,text,kind:x.kind,id:x.id});}return [...m.values()];},keep);
 out.sort((a,b)=>a.k.localeCompare(b.k));
-fs.writeFileSync(path.join(ROOT,'tools/tts/texts.json'),JSON.stringify({voice:VOICE,count:out.length,chars:out.reduce((s,x)=>s+x.text.length,0),items:out},null,1));
+fs.writeFileSync(path.join(ROOT,'tools/tts/texts.json'),JSON.stringify({count:out.length,chars:out.reduce((s,x)=>s+x.text.length,0),items:out},null,1));
 console.log(`\nĐã gom ${said.length} lượt đọc → ${out.length} câu khác nhau, ${out.reduce((s,x)=>s+x.text.length,0)} kí tự. Bài chưa chạy hết xem mẫu: ${fails.length?fails.join(', '):'không'}`);
 await browser.close();srv.close();

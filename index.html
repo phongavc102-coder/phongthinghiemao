@@ -2763,22 +2763,25 @@ M.define('sulfatesgk',{grade:11,code:'11-16',inherit:'sulfate',title:'Nhận bi�
 
 /* ---- v0.40 · Giọng đọc Google Chirp 3 HD tạo sẵn (audio/*.mp3); thiếu file, mất mạng hoặc chọn "Edge" thì dùng giọng của trình duyệt ---- */
 (()=>{const V=LabVoice;
- V.cloud={ready:false,voice:null,files:null,engine:'cloud',audio:null,busy:false};
+ V.cloud={ready:false,voices:[],voice:null,files:null,engine:null,audio:null,busy:false};
  /* băm cyrb53 → 16 kí tự hex; script tạo âm thanh dùng đúng hàm này (gọi trong trình duyệt) */
  V.hashKey=function(s){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677);}
   h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
   return (h2>>>0).toString(16).padStart(8,'0')+(h1>>>0).toString(16).padStart(8,'0');};
  V.cloudText=function(t){return this.speakable(String(t).replace(/\s+/g,' ').trim());};
- V.cloudKey=function(t,voice){return this.hashKey((voice||this.cloud.voice)+'|'+this.cloudText(t));};
- V.useCloud=function(){return this.on&&this.cloud.ready&&this.cloud.engine==='cloud';};
- V.loadCloud=function(){try{const e=localStorage.getItem('hoalab-voice-engine');if(e==='edge'||e==='cloud')this.cloud.engine=e;}catch(e){}
+ V.cloudKey=function(t){return this.hashKey(this.cloudText(t));};
+ V.curVoice=function(){return this.cloud.voices.find(v=>v.name===this.cloud.engine)||null;};
+ V.useCloud=function(){return this.on&&this.cloud.ready&&!!this.curVoice();};
+ V.setVoice=function(name){const v=this.cloud.voices.find(x=>x.name===name);this.cloud.engine=v?v.name:'edge';this.cloud.voice=v?v.name:null;this.cloud.files=v?v.set:null;};
+ V.loadCloud=function(){let saved=null;try{saved=localStorage.getItem('hoalab-voice-engine');}catch(e){}
   if(location.protocol==='file:')return;
-  fetch('audio/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.voice||!Array.isArray(j.files)||!j.files.length)return;
-   this.cloud.voice=j.voice;this.cloud.files=new Set(j.files);this.cloud.ready=true;this.syncEngine();}).catch(()=>{});};
+  fetch('audio/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.voices))return;
+   this.cloud.voices=j.voices.filter(v=>v&&v.name&&v.dir&&Array.isArray(v.files)&&v.files.length).map(v=>({name:v.name,label:v.label||v.name,dir:v.dir,set:new Set(v.files)}));if(!this.cloud.voices.length)return;
+   const def=this.cloud.voices.find(v=>v.name===j.default)||this.cloud.voices[0];this.setVoice(saved==='edge'?'edge':(this.cloud.voices.some(v=>v.name===saved)?saved:def.name));this.cloud.ready=true;this.syncEngine();}).catch(()=>{});};
  V.stopCloud=function(){const a=this.cloud.audio;if(a){try{a.onended=a.onerror=null;a.pause();a.removeAttribute('src');a.load();}catch(e){}}this.cloud.busy=false;};
- V.playCloud=function(k,t){const a=this.cloud.audio||(this.cloud.audio=new Audio());this.cloud.busy=true;
+ V.playCloud=function(k,t){const a=this.cloud.audio||(this.cloud.audio=new Audio()),vc=this.curVoice();this.cloud.busy=true;
   const fail=()=>{if(!this.cloud.busy)return;this.cloud.busy=false;this.cloud.files.delete(k);this.queue.unshift(t);setTimeout(()=>this.pump(),60);};
-  a.onended=()=>{this.cloud.busy=false;setTimeout(()=>this.pump(),120);};a.onerror=fail;a.src='audio/'+k+'.mp3';
+  a.onended=()=>{this.cloud.busy=false;setTimeout(()=>this.pump(),120);};a.onerror=fail;a.src='audio/'+vc.dir+'/'+k+'.mp3';
   const p=a.play();if(p&&p.catch)p.catch(fail);};
  const edgePump=V.pump,edgeStop=V.stop,edgeSay=V.say,edgeToggle=V.toggle,edgeButton=V.button,edgeSync=V.sync;
  V.pump=function(){if(!this.queue.length||this.cloud.busy)return;
@@ -2792,14 +2795,15 @@ M.define('sulfatesgk',{grade:11,code:'11-16',inherit:'sulfate',title:'Nhận bi�
   if(!('speechSynthesis' in window)){if(!this.useCloud()||this.last[kind]===clean)return;this.last[kind]=clean;if(kind==='step')this.queue=[];this.queue.push(clean);if(this.queue.length>3)this.queue.splice(0,this.queue.length-3);this.pump();return;}
   return edgeSay.call(this,text,kind);};
  V.toggle=function(){const r=edgeToggle.call(this);if(!this.on)this.stopCloud();return r;};
- V.syncEngine=function(){const sel=document.getElementById('stageVoiceEngine');if(!sel)return;sel.hidden=!this.cloud.ready;sel.value=this.cloud.engine;};
+ V.syncEngine=function(){const sel=document.getElementById('stageVoiceEngine');if(!sel)return;sel.hidden=!this.cloud.ready;
+  sel.innerHTML=this.cloud.voices.map(v=>'<option value="'+v.name+'">'+v.label+'</option>').join('')+'<option value="edge">Giọng máy (Edge)</option>';sel.value=this.cloud.engine||'edge';};
  V.button=function(){const r=edgeButton.call(this);const b=document.getElementById('stageVoice');
   if(b&&!document.getElementById('stageVoiceEngine')){const sel=document.createElement('select');sel.id='stageVoiceEngine';sel.className='lab-toolbtn lab-voice-engine';sel.title='Chọn giọng đọc';sel.setAttribute('aria-label','Chọn giọng đọc');
-   sel.innerHTML='<option value="cloud">Giọng Google HD</option><option value="edge">Giọng máy (Edge)</option>';sel.hidden=true;
-   sel.onchange=()=>{this.cloud.engine=sel.value;try{localStorage.setItem('hoalab-voice-engine',sel.value);}catch(e){}this.stop();this.last={};if(this.on)this.say('Đã chuyển sang '+(sel.value==='cloud'?'giọng Google.':'giọng máy.'),'step');};
+   sel.hidden=true;
+   sel.onchange=()=>{this.setVoice(sel.value);try{localStorage.setItem('hoalab-voice-engine',sel.value);}catch(e){}this.stop();this.last={};if(this.on)this.say(this.useCloud()?'Xin chào, đây là giọng đọc hướng dẫn thí nghiệm.':'Đã chuyển sang giọng máy.','step');};
    b.insertAdjacentElement('afterend',sel);this.syncEngine();}
   return r;};
- const st=document.createElement('style');st.textContent='.lab-voice-engine{appearance:auto;padding:0 8px;max-width:160px;font:inherit;font-size:12px;cursor:pointer}';document.head.appendChild(st);
+ const st=document.createElement('style');st.textContent='.lab-voice-engine{appearance:auto;padding:0 8px;max-width:190px;font:inherit;font-size:12px;cursor:pointer}';document.head.appendChild(st);
  const edgeInit=V.init;V.init=function(){const r=edgeInit.call(this);this.loadCloud();
   /* trình duyệt không có giọng đọc nhưng có file âm thanh: vẫn cho bật */
   if(this.unsupported){this.unsupported=false;try{this.on=localStorage.getItem('hoalab-voice')!=='off';}catch(e){this.on=true;}this.sync();}
