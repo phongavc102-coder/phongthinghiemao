@@ -94,3 +94,10 @@ Bản 0.42 — bố cục mới và giọng đọc 3 lớp:
 - Bài 04 (CaCO₃ + HCl) có lời giới thiệu soạn tay làm mẫu. Các bài khác dùng bản tự động ghép từ mục đích, các bước xem mẫu, câu hỏi và phương trình của bài (ghi chú “Bản giới thiệu tự động”); sẽ thay bằng lời soạn tay sau khi giáo viên duyệt văn phong.
 - 27 bài trước đây Xem mẫu không có tên bước nay đều có bước và kết luận.
 - Giọng Google mặc định chỉ tạo 1 giọng (Aoede) để tiết kiệm.
+
+Bản 0.43 — lời giới thiệu soạn tay cho 84 bài, đọc tên chất theo SGK mới:
+- Cả 84 bài có lời Giới thiệu bài soạn tay (bản nháp chờ giáo viên duyệt): mục đích, dụng cụ – hóa chất, cách tiến hành, hiện tượng, kết luận, an toàn.
+- Lời kết luận cuối lượt Xem mẫu được rút gọn: một phương trình chính và một đến hai câu kết luận (khoảng 15–20 giây).
+- Giọng đọc đọc công thức theo danh pháp SGK 2018: calcium carbonate, hydrochloric acid, copper(II) sulfate (đọc "copper hai sulfate")...; đơn chất quen thuộc giữ tên Việt: sắt, đồng, kẽm, nhôm, bạc, vàng, chì, thiếc, thủy ngân, lưu huỳnh.
+- Sửa lỗi đọc lúc có lúc không (0.42.1): chờ một nhịp sau khi dừng câu cũ, phát lại khi bị ngắt, giọng máy lỗi thì đọc lại.
+
